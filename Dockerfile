@@ -16,10 +16,12 @@ WORKDIR /app
 COPY pyproject.toml uv.lock ./
 COPY src/ ./src/
 COPY README.md ./
+COPY docker/patch_mcp_auth_methods.py /tmp/patch_mcp_auth_methods.py
 
 # Install dependencies and the project in a virtual environment
 RUN uv venv /opt/venv && \
-    uv pip install . --python=/opt/venv/bin/python
+    uv pip install . --python=/opt/venv/bin/python && \
+    /opt/venv/bin/python /tmp/patch_mcp_auth_methods.py
 
 # Production stage
 FROM python:3.15-slim AS runtime

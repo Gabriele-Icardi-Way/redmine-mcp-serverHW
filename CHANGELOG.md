@@ -8,6 +8,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+- Docker images now advertise the `none` token endpoint authentication method
+  for public OAuth clients.
+
 ## [2.24.0] - 2026-11-28
 ### Added
 - `trusted-header` auth mode, for servers behind an authenticating proxy that
